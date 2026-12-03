@@ -138,6 +138,7 @@ def plot_outcomes(summary_file, ppo_file, output):
 
     strategies = [
         ("Random opening", "place:random:value"),
+        ("DQN opening", "place:dqn:value"),
         ("PPO opening", None),
         ("Rule opening", "place:rule:value"),
         ("Value bot", "value"),
@@ -180,7 +181,7 @@ def plot_outcomes(summary_file, ppo_file, output):
         values.append(win_rate)
         errors.append(ci95)
 
-    colors = ["#AAB4C3", "#237A69", "#D99A36", "#62748A"]
+    colors = ["#AAB4C3", "#2f5bea", "#188038", "#D99A36", "#62748A"]
     x = np.arange(len(labels))
 
     fig, ax = plt.subplots(figsize=(9, 5), facecolor="white")
@@ -213,14 +214,8 @@ def plot_outcomes(summary_file, ppo_file, output):
         linestyle=(0, (4, 4)),
         zorder=1,
     )
-    ax.text(
-        3.48,
-        0.508,
-        "50%",
-        color="#667085",
-        fontsize=9,
-        ha="right",
-    )
+
+    ax.text(len(labels) - 0.52, 0.508, "50%", color="#667085", fontsize=9, ha="right")
 
     for bar, value, error in zip(bars, values, errors):
         ax.text(
