@@ -13,6 +13,7 @@ RL experiments for initial settlement placement and one simplified full-game set
 | Baseline experiments | `scripts/run_baselines.py` |
 | Logging | `catan_rl/runlog.py`, saved to `results/` |
 | Tests | `tests/test_infrastructure.py` |
+| Game replays | scripts/replay_games.py, links saved to results/games/replay_links.csv |
 
 ## How to Run
 | Task | Command |
@@ -30,6 +31,18 @@ RL experiments for initial settlement placement and one simplified full-game set
 | Catanatron version | 3.3.0 |
 | Python version | Python 3.13.0 |
 | Environment name | `catanatron/Catanatron-v0` |
+
+## Replaying Games
+1. Clone the UI next to this repo: `git clone https://github.com/bcollazo/catanatron.git`, then `cd catanatron` and `git checkout ecf9311`
+2. In `catanatron/`, create `docker-compose.override.yml`:
+   ```yaml
+   services:
+     server:
+       environment:
+         - DATABASE_URL=postgresql+psycopg2://catanatron:victorypoint@db:5432/catanatron_db
+   ```
+3. Run `docker compose up --build`, and wait for http://localhost:3000
+4. In this repo, run `python scripts/replay_games.py`, which opens one replay per agent (PPO, DQN, rule, random, value) on the same seeded board
 
 | Map | MINI or BASE |
 | Number of players | 1v1, 1v3, or another configuration |
