@@ -1,0 +1,11 @@
+{
+  "model": "results/ppo_placement/best/best_model.zip",
+  "seed_start": 10000,
+  "games": 10,
+  "win_rate": 0.2,
+  "win_ci95": 0.24792256855720096,
+  "avg_vp": 6.4,
+  "first_pips": 10.9,
+  "open_pips": 20.7,
+  "open_resources": 3.4
+}
